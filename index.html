@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NEWW(AI)VE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&display=swap');
+
+    /* Custom font for heading */
+    .font-exo {
+      font-family: 'Exo 2', sans-serif;
+    }
+
+    body {
+      background: #262638;
+      color: #fff;
+      font-family: 'Exo 2', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Big outlined text */
+    .big-outline-text {
+      font-weight: 900;
+      font-size: 10vw;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-family: 'Exo 2', sans-serif;
+      -webkit-text-stroke: 1px #8888aa;
+      color: transparent;
+      user-select: none;
+      pointer-events: none;
+      position: absolute;
+      top: 50%;
+      left: 10vw;
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+
+    /* Gradient button style */
+    .btn-gradient {
+      background: linear-gradient(90deg, #9b22ff 0%, #ec008c 100%);
+      color: white;
+      font-weight: 600;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-gradient:hover,
+    .btn-gradient:focus {
+      background: linear-gradient(90deg, #ec008c 0%, #9b22ff 100%);
+      outline: none;
+    }
+
+    /* Menu container */
+    .menu-container {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      color: #aaaabb;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      user-select: none;
+      cursor: pointer;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    .menu-bars {
+      width: 20px;
+      height: 2px;
+      background: #aaaabb;
+      border-radius: 1px;
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    .menu-bars::before,
+    .menu-bars::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      background: #aaaabb;
+      border-radius: 1px;
+      left: 0;
+      transition: background 0.3s ease;
+    }
+
+    .menu-bars::before {
+      top: -6px;
+    }
+
+    .menu-bars::after {
+      bottom: -6px;
+    }
+
+    /* Scroll arrows container */
+    .scroll-arrows {
+      position: absolute;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      color: #7d7d91;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .arrow {
+      border: solid #7d7d91;
+      border-width: 0 3px 3px 0;
+      display: inline-block;
+      padding: 5px;
+      transition: border-color 0.3s ease;
+    }
+
+    .arrow-up {
+      transform: rotate(-135deg);
+      -webkit-transform: rotate(-135deg);
+    }
+
+    .arrow-down {
+      transform: rotate(45deg);
+      -webkit-transform: rotate(45deg);
+    }
+
+    .arrow:hover {
+      border-color: #ec008c;
+    }
+
+
+    /* Image gallery container background and styling */
+    .gallery-container {
+      background: #373957;
+      border-radius: 1.5rem;
+      padding: 1.25rem;
+      max-width: 400px;
+      box-shadow: 0 0 20px #7310a8cc;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 1rem;
+    }
+
+    /* Gallery images style */
+    .gallery-container img {
+      width: 100%;
+      height: auto;
+      border-radius: 1.25rem 1.25rem 0 1.25rem;
+      box-shadow: 0 0 10px #7a1bc2cc;
+      transition: transform 0.3s ease;
+      object-fit: cover;
+      aspect-ratio: 1/1;
+      cursor: pointer;
+      background: #2a2647;
+    }
+    .gallery-container img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ec008ccc;
+      z-index: 10;
+      position: relative;
+    }
+
+    /* Right panel container */
+    .right-panel {
+      max-width: 460px;
+      padding: 3rem 2rem 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      background: #373957cc;
+      border-radius: 2rem;
+      z-index: 10;
+      position: relative;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Logo style */
+    .logo {
+      font-weight: 900;
+      font-size: 2rem;
+      font-family: "Exo 2", sans-serif;
+      color: white;
+      letter-spacing: 0.1em;
+      user-select: none;
+    }
+
+    .sup-bracket {
+      color: #ec008c;
+    }
+
+    /* Description text */
+    .desc-text {
+      opacity: 0.75;
+      line-height: 1.5;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      font-weight: 400;
+    }
+
+    /* Discover button container for spacing */
+    .btn-disc {
+      margin-top: 1rem;
+      width: fit-content;
+    }
+
+    /* Left bottom small image and text container */
+    .left-bottom {
+      position: absolute;
+      left: 3vw;
+      bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      max-width: 300px;
+      color: white;
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      z-index: 5;
+      user-select: none;
+    }
+
+    .left-bottom .small-img-wrapper {
+      max-width: 130px;
+      max-height: 130px;
+      overflow: hidden;
+      border-radius: 2rem 0 2rem 0;
+      box-shadow: 0 0 15px #ec008ccc;
+      border: 2px solid #ec008c;
+      background: #292635;
+      flex-shrink: 0;
+    }
+ 
+    .left-bottom img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 0 2px #9b22ffcc);
+    }
+
+    .left-bottom .info-text {
+      max-width: 140px;
+    }
+
+    .small-button {
+      margin-top: 0.75rem;
+      background: linear-gradient(90deg, #9b22ff 0%, #ec008c 100%);
+      border-radius: 9999px;
+      padding: 0.3rem 1rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .small-button:hover {
+      background: linear-gradient(90deg, #ec008c 0%, #9b22ff 100%);
+    }
+
+    /* Grid container that holds main image and right panel */
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 460px;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      height: 90vh;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    /* Main big image styling */
+    .main-image {
+      position: relative;
+      z-index: 10;
+      border-radius: 1rem;
+      box-shadow:
+        inset 0 0 50px 0 #9b22ffaa,
+        0 0 38px 8px #9b22ff44;
+      overflow: hidden;
+      max-height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #2a2647;
+    }
+
+    .main-image img {
+      max-height: 90vh;
+      max-width: 100%;
+      object-fit: cover;
+      user-select: none;
+      filter:
+        drop-shadow(0 0 30px #c331ffcc) 
+        saturate(1.3);
+      border-radius: 1rem;
+      transition: transform 0.4s ease;
+      cursor: default;
+    }
+
+    /* Slight hover effect on main image */
+    .main-image img:hover {
+      transform: scale(1.03);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .main-content {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .right-panel {
+        max-width: 100%;
+        margin-top: 3rem;
+        border-radius: 1.5rem;
+      }
+      .big-outline-text {
+        font-size: 12vw;
+        left: 5vw;
+      }
+      .left-bottom {
+        left: 5vw;
+        bottom: 1.5rem;
+        max-width: 100vw;
+        position: relative;
+        justify-content: center;
+      }
+      .main-image {
+        max-height: 60vh;
+      }
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <!-- Menu at top right -->
+  <div class="menu-container" aria-label="Menu button" role="button" tabindex="0">
+    <span>MENU</span>
+    <div class="menu-bars" aria-hidden="true"></div>
+  </div>
+
+  <!-- Main container -->
+  <main class="main-content" role="main" aria-label="Main featured streetwear presentation">
+
+    <!-- Big outlined text behind image -->
+    <div class="big-outline-text" aria-hidden="true">DO XO</div>
+
+    <!-- Left main large image -->
+    <section class="main-image" aria-label="Featured streetwear model posing in modern hi-tech jacket">
+      <img src="wa.png" alt="Futuristic female model wearing a purple high-tech hooded jacket with neon pink and violet lighting highlighting the contours of the garment." />
+    </section>
+
+    <!-- Right panel with info and gallery -->
+    <aside class="right-panel" aria-label="Brand introduction and product gallery">
+
+      <!-- Brand logo -->
+      <h1 class="logo" aria-label="New AI Ve logo">
+        NEWW<span class="sup-bracket">(AI)</span>VE
+      </h1>
+
+      <!-- Brand description text -->
+      <p class="desc-text" tabindex="0">
+        A combination of modern streetwear with advanced technological wearables, for a unique style.
+      </p>
+
+      <!-- Discover button -->
+      <button class="btn-gradient btn-disc" aria-label="Discover new collection"onclick="window.location.href='halaman1.html'">
+        MENU
+        <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+
+      <!-- Discover button -->
+      <button class="btn-gradient btn-disc" aria-label="Discover new collection"onclick="window.location.href='halaman3.html'">
+        ABOUT
+        <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+
+      <!-- Gallery container with 4 images -->
+      <section class="gallery-container" aria-label="Gallery preview of streetwear jackets and models">
+
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4250118e-54e5-4c4c-b6dd-c4c4d84bdf3e.png" alt="Side profile of a streetwear model in a purple futuristic jacket with Nike style logo on the shoulder." tabindex="0" />
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d88181ee-53e4-4f28-9943-85d0c65246f1.png" alt="Three-quarter side pose of a streetwear model wearing a futuristic hooded jacket emitting subtle neon green highlights around the collar." tabindex="0" />
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d4101e1a-128e-4769-8bb1-9b9b9ddc4f15.png" alt="Streetwear model with short light hair wearing a high neck futuristic purple jacket showing front face and shoulders." tabindex="0" />
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/decb1003-3f45-4c86-b02e-da5304ff12c2.png" alt="Side pose of a streetwear model in a padded white futuristic jacket with hood and technological details glowing faintly." tabindex="0" />
+
+      </section>
+
+    </aside>
+
+    <!-- Left bottom small promo box -->
+    <div class="left-bottom" aria-label="New release concept art">
+      <div class="small-img-wrapper">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/af8da5ba-05ad-4da0-890f-ff70c560eefe.png" alt="Close-up image of a pair of futuristic sports shoes with glowing purple tones, representing technology and advanced design." />
+      </div>
+      <div class="info-text">
+        <div class="font-exo text-sm font-semibold mb-1">NEW RELEASE</div>
+        <p class="text-xs leading-snug opacity-80">
+          This is concept art using artificial technology & Photoshop
+        </p>
+        <button class="small-button" aria-label="Discover new release concept art">
+          Discover
+          <svg width="12" height="12" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Scroll arrows vertical on right side -->
+  <div class="scroll-arrows" aria-hidden="true">
+    <span class="arrow arrow-up"></span>
+    <span class="arrow arrow-down"></span>
+  </div>
+
+</body>
+</html>
+
+```
